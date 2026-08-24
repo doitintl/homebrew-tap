@@ -5,13 +5,21 @@
 class Pscli < Formula
   desc "CLI for querying Perfectscale's public API"
   homepage "https://github.com/doitintl/perfectscale-cli"
-  version "1.0.11"
+  version "1.1.0"
   license "MIT"
 
   on_macos do
+    if Hardware::CPU.intel?
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.1.0/pscli-darwin-amd64.tar.gz"
+      sha256 "4261b6d503ad9b71a35638eaa62fc10180647dfb3abaf250a0582d1f82aee366"
+
+      define_method(:install) do
+        bin.install "pscli"
+      end
+    end
     if Hardware::CPU.arm?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.0.11/pscli-darwin-arm64.tar.gz"
-      sha256 "17885c657f4f81fd9fd7aaec2376f139abbc763992d80f67d767f47c0f379c1f"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.1.0/pscli-darwin-arm64.tar.gz"
+      sha256 "d425e318b1f15df6aad1d80a71aae21be87c1c33728b0657b4901f06eec9d85f"
 
       define_method(:install) do
         bin.install "pscli"
@@ -21,15 +29,15 @@ class Pscli < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.0.11/pscli-linux-amd64.tar.gz"
-      sha256 "8b56ecd8677881b8653f4516b2ade1d0e915f096b7476f18282d0e9a97af9a4e"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.1.0/pscli-linux-amd64.tar.gz"
+      sha256 "400ec3e23d793b4cf29a5d04d08eb09f9f4c2c3dade828098e6541e5daf90fd6"
       define_method(:install) do
         bin.install "pscli"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.0.11/pscli-linux-arm64.tar.gz"
-      sha256 "252b145cef64611cc5a5e147d66c2c29524827f00577d784842bebe05bd90a87"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.1.0/pscli-linux-arm64.tar.gz"
+      sha256 "8f7ff8cde8560adde6ad37e3a8d50ef20fb7d73ad6af094c72db5da4c0af45be"
       define_method(:install) do
         bin.install "pscli"
       end
