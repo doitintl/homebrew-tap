@@ -5,21 +5,21 @@
 class Pscli < Formula
   desc "CLI for querying Perfectscale's public API"
   homepage "https://github.com/doitintl/perfectscale-cli"
-  version "1.2.0"
+  version "1.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.2.0/pscli-darwin-amd64.tar.gz"
-      sha256 "2d52521514678ab3542fd2785b821534b7931d6681d903fca214385699fdc110"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.3.0/pscli-darwin-amd64.tar.gz"
+      sha256 "c5b916103a4402f03d7c1164ced42465d7c7e99d7d93ee238ddc50c9846b3705"
 
       define_method(:install) do
         bin.install "pscli"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.2.0/pscli-darwin-arm64.tar.gz"
-      sha256 "ca7f65fbfcef0405aab2769ba67dd621e3edddf7947c65d555d65c42f9dac033"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.3.0/pscli-darwin-arm64.tar.gz"
+      sha256 "84dc6819da4a32dff7c75c3f1a55d63b3f9d3ee7b3f4421a483563b21d313c5f"
 
       define_method(:install) do
         bin.install "pscli"
@@ -29,15 +29,15 @@ class Pscli < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.2.0/pscli-linux-amd64.tar.gz"
-      sha256 "f35747e93983462b636b02ed521e8a04fbe78599a1b5ec7a8931978bc634d992"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.3.0/pscli-linux-amd64.tar.gz"
+      sha256 "e95a921fd8b7036bd0cdf086db9672c4cc348f15ff480029bd8f8863c1c9317f"
       define_method(:install) do
         bin.install "pscli"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.2.0/pscli-linux-arm64.tar.gz"
-      sha256 "9b02c1c4e2d2a4939877007653cf9a913bc3de52fa2c6eacdc8f8ff07a260037"
+      url "https://github.com/doitintl/perfectscale-cli/releases/download/v1.3.0/pscli-linux-arm64.tar.gz"
+      sha256 "101314a13bebc09794fb5ea9406955b9e8888c8f69d80aa4ea90dbf33b0f25f1"
       define_method(:install) do
         bin.install "pscli"
       end
